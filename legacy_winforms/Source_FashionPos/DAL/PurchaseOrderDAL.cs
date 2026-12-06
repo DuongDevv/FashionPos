@@ -120,10 +120,11 @@ namespace WindowsFormsApp1.DAL
                     transaction.Commit();
                     return true;
                 }
-                catch
+                catch (Exception ex)
                 {
-                    transaction.Rollback();
-                    return false;
+                    try { transaction.Rollback(); } catch { }
+                    Utils.AppLogger.LogError("PurchaseOrderDAL.CreatePhieuNhap", ex);
+                    throw new Exception("Lỗi khi tạo phiếu nhập: " + ex.Message, ex);
                 }
             }
         }

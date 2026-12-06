@@ -160,14 +160,18 @@ namespace WindowsFormsApp1.DAL
                         cmdCT.Parameters.AddWithValue("@DonGia", donGia);
                         cmdCT.ExecuteNonQuery();
 
-                        //Trừ tồn kho
+                        //Trừ tồn kho (chống overselling nguyên tử mức CSDL)
                         string queryTon = @"update BienTheSanPham 
                                             set SoLuongTon = SoLuongTon - @SoLuong
-                                            where MaBienThe = @MaBienThe";
+                                            where MaBienThe = @MaBienThe AND SoLuongTon >= @SoLuong";
                         SqlCommand cmdTon = new SqlCommand(queryTon, conn, transaction);
                         cmdTon.Parameters.AddWithValue("@SoLuong", soLuong);
                         cmdTon.Parameters.AddWithValue("@MaBienThe", maBienThe);
-                        cmdTon.ExecuteNonQuery();
+                        int rowsAffected = cmdTon.ExecuteNonQuery();
+                        if (rowsAffected == 0)
+                        {
+                            throw new Exception($"Biến thể sản phẩm (Mã {maBienThe}) không đủ tồn kho để thực hiện giao dịch!");
+                        }
                     }
 
                     //3. Cập nhật điểm + hạng khách hàng (nếu có)
@@ -193,10 +197,11 @@ namespace WindowsFormsApp1.DAL
                     transaction.Commit();
                     return true;
                 }
-                catch
+                catch (Exception ex)
                 {
-                    transaction.Rollback();
-                    return false;
+                    try { transaction.Rollback(); } catch { }
+                    Utils.AppLogger.LogError("OrderDAL.CreateOrder", ex);
+                    throw new Exception("Lỗi khi tạo hóa đơn: " + ex.Message, ex);
                 }
             }
         }
