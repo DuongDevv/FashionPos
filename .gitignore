@@ -1,33 +1,57 @@
-# Dependencies
-node_modules/
-apps/web/node_modules/
-legacy_winforms/Source_FashionPos/packages/
+## ============================================================================
+## VISUAL STUDIO & .NET ENTERPRISE GITIGNORE
+## ============================================================================
 
-# Next.js Build & Cache
-.next/
-apps/web/.next/
+# Visual Studio files and directories
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Aa]rms/
+[Aa]rm64/
 out/
 build/
 dist/
 
-# .NET Build & Cache
-bin/
-obj/
-apps/api/FashionPos.Api/bin/
-apps/api/FashionPos.Api/obj/
+# Debug symbols & compiler cache
+*.pdb
+*.cache
+*.FileListAbsolute.txt
+*.Up2Date
 
-# Environment Variables & Secrets
-.env
-.env.local
-.env.production
-*.pem
+# NuGet packages (restore on build via packages.config / PackageReference)
+**/packages/*
+!**/packages/repositories.config
+*.nupkg
 
-# Logs & Temporary Files
+# Test results & code coverage
+TestResults/
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Application Logs & Temp files
 *.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+app_error.log
 /tmp/
+*.tmp
+
+# Office temp locks & OS artifacts
 ~$*.docx
-.DS_Store
+~$*.xlsx
 Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+.DS_Store
+
+# Environment & secrets
+.env
+.env.*
+*.pem
