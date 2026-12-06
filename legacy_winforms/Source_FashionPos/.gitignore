@@ -1,0 +1,57 @@
+## ============================================================================
+## VISUAL STUDIO & .NET ENTERPRISE GITIGNORE
+## ============================================================================
+
+# Visual Studio files and directories
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Aa]rms/
+[Aa]rm64/
+out/
+build/
+dist/
+
+# Debug symbols & compiler cache
+*.pdb
+*.cache
+*.FileListAbsolute.txt
+*.Up2Date
+
+# NuGet packages (restore on build via packages.config / PackageReference)
+**/packages/*
+!**/packages/repositories.config
+*.nupkg
+
+# Test results & code coverage
+TestResults/
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Application Logs & Temp files
+*.log
+app_error.log
+/tmp/
+*.tmp
+
+# Office temp locks & OS artifacts
+~$*.docx
+~$*.xlsx
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+.DS_Store
+
+# Environment & secrets
+.env
+.env.*
+*.pem
