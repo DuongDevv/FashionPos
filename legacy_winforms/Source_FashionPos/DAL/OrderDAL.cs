@@ -197,10 +197,11 @@ namespace WindowsFormsApp1.DAL
                     transaction.Commit();
                     return true;
                 }
-                catch
+                catch (Exception ex)
                 {
-                    transaction.Rollback();
-                    return false;
+                    try { transaction.Rollback(); } catch { }
+                    Utils.AppLogger.LogError("OrderDAL.CreateOrder", ex);
+                    throw new Exception("Lỗi khi tạo hóa đơn: " + ex.Message, ex);
                 }
             }
         }
