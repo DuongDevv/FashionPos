@@ -29,7 +29,7 @@ namespace WindowsFormsApp1.DAL
                      FROM KhachHang kh
                      WHERE kh.HoTen       LIKE @Keyword
                      OR    kh.SoDienThoai LIKE @Keyword
-                     ORDER BY kh.NgayDangKy DESC";
+                     ORDER BY kh.NgayTao DESC";
             SqlParameter[] parameters = {
         new SqlParameter("@Keyword", "%" + keyword + "%")
     };
