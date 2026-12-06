@@ -102,9 +102,9 @@ namespace WindowsFormsApp1.DAL
                                 DiemTichLuy = DiemTichLuy + @DiemCong,
                                 TongChiTieu = TongChiTieu + @SoTienChi,
                                 LoaiThanhVien = case
-                                    when DiemTichLuy = @DiemCong >= 300 then N'Đen'
-                                    when DiemTichLuy = @DiemCong >= 200 then N'Vàng'
-                                    when DiemTichLuy = @DiemCong >= 100 then N'Bạc'
+                                    when DiemTichLuy + @DiemCong >= 300 then N'Đen'
+                                    when DiemTichLuy + @DiemCong >= 200 then N'Vàng'
+                                    when DiemTichLuy + @DiemCong >= 100 then N'Bạc'
                                     else N'Đồng'
                                 end
                              where MaKhachHang = @MaKhachHang";
