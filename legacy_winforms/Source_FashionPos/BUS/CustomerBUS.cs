@@ -122,5 +122,24 @@ namespace WindowsFormsApp1.BUS
                 default: return 0;  // Đồng, Bạc không giảm
             }
         }
+
+        //Xếp hạng thành viên thuần túy theo điểm tích lũy (Đồng < 100, Bạc >= 100, Vàng >= 200, Đen >= 300)
+        public string XepHangThanhVien(int diemTichLuy)
+        {
+            if (diemTichLuy >= 300) return "Đen";
+            if (diemTichLuy >= 200) return "Vàng";
+            if (diemTichLuy >= 100) return "Bạc";
+            return "Đồng";
+        }
+
+        //Kiểm tra số điện thoại hợp lệ (10-11 ký tự số)
+        public bool KiemTraSoDienThoaiHopLe(string soDienThoai)
+        {
+            if (string.IsNullOrWhiteSpace(soDienThoai)) return false;
+            string sdt = soDienThoai.Trim();
+            if (!System.Text.RegularExpressions.Regex.IsMatch(sdt, @"^\d+$"))
+                return false;
+            return sdt.Length >= 10 && sdt.Length <= 11;
+        }
     }
 }
