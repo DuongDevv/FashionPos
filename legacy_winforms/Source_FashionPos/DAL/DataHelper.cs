@@ -1,3 +1,4 @@
+using System.Configuration;
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
@@ -10,7 +11,8 @@ namespace WindowsFormsApp1.DAL
 {
     public class DataHelper
     {
-        private static string strConn = @"Data Source= DESKTOP-10UJ2O8\SQLEXPRESS; Initial Catalog = FashionPOS; Integrated Security = True";
+        private static string strConn = ConfigurationManager.ConnectionStrings["FashionPOS"]?.ConnectionString 
+            ?? @"Data Source=.\SQLEXPRESS; Initial Catalog = FashionPOS; Integrated Security = True";
 
         public static string GetConnectionString()
         {
