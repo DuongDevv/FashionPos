@@ -97,6 +97,7 @@
     <Compile Include="DTO\PurchaseOrderDTO.cs" />
     <Compile Include="DTO\StaffDTO.cs" />
     <Compile Include="DTO\SupplierDTO.cs" />
+    <Compile Include="Utils\AppLogger.cs" />
     <Compile Include="Utils\SessionManager.cs" />
     <Compile Include="Views\Auth\frmChangePassword.cs">
       <SubType>Form</SubType>
