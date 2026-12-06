@@ -29,7 +29,7 @@ namespace WindowsFormsApp1.DAL
                      FROM KhachHang kh
                      WHERE kh.HoTen       LIKE @Keyword
                      OR    kh.SoDienThoai LIKE @Keyword
-                     ORDER BY kh.NgayDangKy DESC";
+                     ORDER BY kh.NgayTao DESC";
             SqlParameter[] parameters = {
         new SqlParameter("@Keyword", "%" + keyword + "%")
     };
@@ -82,7 +82,7 @@ namespace WindowsFormsApp1.DAL
 
         public bool Update(int maKhachHang, string hoTen, object soDienThoai, object gioiTinh, object email, object diaChi)
         {
-            string query = @"update KhachHang set HoTen = @HoTen, SoDienThoai = @SoDienThoai, GioiTin = @GioiTinh, Email = @Email, DiaChi = @DiaChi
+            string query = @"update KhachHang set HoTen = @HoTen, SoDienThoai = @SoDienThoai, GioiTinh = @GioiTinh, Email = @Email, DiaChi = @DiaChi
                              where MaKhachHang = @MaKhachHang";
             SqlParameter[] parameters =
             {
@@ -102,9 +102,9 @@ namespace WindowsFormsApp1.DAL
                                 DiemTichLuy = DiemTichLuy + @DiemCong,
                                 TongChiTieu = TongChiTieu + @SoTienChi,
                                 LoaiThanhVien = case
-                                    when DiemTichLuy = @DiemCong >= 300 then N'Đen'
-                                    when DiemTichLuy = @DiemCong >= 200 then N'Vàng'
-                                    when DiemTichLuy = @DiemCong >= 100 then N'Bạc'
+                                    when DiemTichLuy + @DiemCong >= 300 then N'Đen'
+                                    when DiemTichLuy + @DiemCong >= 200 then N'Vàng'
+                                    when DiemTichLuy + @DiemCong >= 100 then N'Bạc'
                                     else N'Đồng'
                                 end
                              where MaKhachHang = @MaKhachHang";

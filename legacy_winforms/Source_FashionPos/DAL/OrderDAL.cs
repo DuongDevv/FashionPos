@@ -171,7 +171,7 @@ namespace WindowsFormsApp1.DAL
                     }
 
                     //3. Cập nhật điểm + hạng khách hàng (nếu có)
-                    if (maKhachHang.HasValue && diemTichDuoc > 0)
+                    if (maKhachHang.HasValue)
                     {
                         string queryDiem = @"update KhachHang set
                                                 DiemTichLuy  = DiemTichLuy + @Diem,
