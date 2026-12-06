@@ -152,5 +152,12 @@ namespace WindowsFormsApp1.BUS
             return dal.Delete(maNhanVien);
         }
 
+        //Kiểm tra mật khẩu hợp lệ thuần túy (không rỗng, tối thiểu 6 ký tự)
+        public bool KiemTraMatKhauHopLe(string matKhau)
+        {
+            if (string.IsNullOrWhiteSpace(matKhau)) return false;
+            return matKhau.Length >= 6;
+        }
+
     }
 }

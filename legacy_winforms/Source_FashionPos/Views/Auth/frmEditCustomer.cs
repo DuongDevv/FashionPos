@@ -109,17 +109,15 @@ namespace WindowsFormsApp1.Views.Auth
                 string hoTen = txtCustomerFullName.Text.Trim();
                 string soDienThoai = txtCustomerPhone.Text.Trim();
                 string email = txtCustomerEmail.Text.Trim();
-                string diaChi = txtCustomerAddress.Text.Trim();
-                int gioiTinh = cboCustomerSex.SelectedIndex;
+                                int gioiTinh = cboCustomerSex.SelectedIndex;
 
                 object objSDT = string.IsNullOrEmpty(soDienThoai) ? null : (object)soDienThoai;
                 object objEmail = string.IsNullOrEmpty(email) ? null : (object)email;
-                object objDiaChi = string.IsNullOrEmpty(diaChi) ? null : (object)diaChi;
-
+                
                 if (_maKhachHang == 0)
                 {
                     // THÊM MỚI
-                    bool ok = bus.Insert(hoTen, objSDT, gioiTinh, objEmail, objDiaChi);
+                    bool ok = bus.Insert(hoTen, objSDT, gioiTinh, objEmail, null);
                     if (ok)
                     {
                         MessageBox.Show("Thêm khách hàng thành công!", "Thành công",
@@ -131,7 +129,7 @@ namespace WindowsFormsApp1.Views.Auth
                 else
                 {
                     // SỬA
-                    bool ok = bus.Update(_maKhachHang, hoTen, objSDT, gioiTinh, objEmail, objDiaChi);
+                    bool ok = bus.Update(_maKhachHang, hoTen, objSDT, gioiTinh, objEmail, null);
                     if (ok)
                     {
                         MessageBox.Show("Cập nhật thành công!", "Thành công",
