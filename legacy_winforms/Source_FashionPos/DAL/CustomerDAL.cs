@@ -82,7 +82,7 @@ namespace WindowsFormsApp1.DAL
 
         public bool Update(int maKhachHang, string hoTen, object soDienThoai, object gioiTinh, object email, object diaChi)
         {
-            string query = @"update KhachHang set HoTen = @HoTen, SoDienThoai = @SoDienThoai, GioiTin = @GioiTinh, Email = @Email, DiaChi = @DiaChi
+            string query = @"update KhachHang set HoTen = @HoTen, SoDienThoai = @SoDienThoai, GioiTinh = @GioiTinh, Email = @Email, DiaChi = @DiaChi
                              where MaKhachHang = @MaKhachHang";
             SqlParameter[] parameters =
             {
