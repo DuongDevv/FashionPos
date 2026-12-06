@@ -42,16 +42,14 @@ namespace WindowsFormsApp1.DAL
             return dt.Rows.Count > 0 ? dt.Rows[0] : null;
         }
 
-        public DataRow Login(string username, string password)
+        public DataRow Login(string username)
         {
             string query = @"SELECT * FROM NhanVien
                              WHERE TenDangNhap = @TenDangNhap
-                             AND   MatKhau     = @MatKhau
                              AND   TrangThai   = N'Đang làm việc'";
             SqlParameter[] parameters =
             {
-                new SqlParameter("@TenDangNhap", username), // khớp với query
-                new SqlParameter("@MatKhau",     password)  // khớp với query
+                new SqlParameter("@TenDangNhap", username)
             };
             DataTable dt = DataHelper.GetDataTable(query, parameters);
             return dt.Rows.Count > 0 ? dt.Rows[0] : null;

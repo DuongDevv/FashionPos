@@ -294,7 +294,9 @@ SET IDENTITY_INSERT [dbo].[NhaCungCap] OFF
 GO
 SET IDENTITY_INSERT [dbo].[NhanVien] ON 
 GO
-INSERT [dbo].[NhanVien] ([MaNhanVien], [HoTen], [NgaySinh], [GioiTinh], [SoDienThoai], [Email], [HinhAnh], [ChucVu], [TenDangNhap], [MatKhau], [TrangThai], [NgayTao]) VALUES (1, N'Nguyễn Văn A', CAST(N'2026-04-26' AS Date), 0, N'0906834761', N'nva@gmail.com', NULL, N'SuperManager', N'superManager', N'123456', N'Đang làm việc', CAST(N'2026-04-26T18:56:07.977' AS DateTime))
+INSERT [dbo].[NhanVien] ([MaNhanVien], [HoTen], [NgaySinh], [GioiTinh], [SoDienThoai], [Email], [HinhAnh], [ChucVu], [TenDangNhap], [MatKhau], [TrangThai], [NgayTao]) VALUES (1, N'Quản Trị Viên (Admin)', CAST(N'2026-04-26' AS Date), 1, N'0906834761', N'admin@fashionpos.vn', NULL, N'SuperManager', N'admin', N'$2a$11$RCziEsk0ddhH9CK0oWeehO9o51JjrLpQp/xxsaSBq8AvQQbRZqkya', N'Đang làm việc', CAST(N'2026-04-26T18:56:07.977' AS DateTime))
+INSERT [dbo].[NhanVien] ([MaNhanVien], [HoTen], [NgaySinh], [GioiTinh], [SoDienThoai], [Email], [HinhAnh], [ChucVu], [TenDangNhap], [MatKhau], [TrangThai], [NgayTao]) VALUES (2, N'Trần Thị Quản Lý', CAST(N'1995-08-15' AS Date), 2, N'0912345678', N'quanly@fashionpos.vn', NULL, N'Manager', N'quanly01', N'$2a$11$RCziEsk0ddhH9CK0oWeehO9o51JjrLpQp/xxsaSBq8AvQQbRZqkya', N'Đang làm việc', CAST(N'2026-04-26T18:56:07.977' AS DateTime))
+INSERT [dbo].[NhanVien] ([MaNhanVien], [HoTen], [NgaySinh], [GioiTinh], [SoDienThoai], [Email], [HinhAnh], [ChucVu], [TenDangNhap], [MatKhau], [TrangThai], [NgayTao]) VALUES (3, N'Lê Văn Thu Ngân', CAST(N'2002-11-20' AS Date), 1, N'0987654321', N'thungan@fashionpos.vn', NULL, N'Staff', N'nhanvien01', N'$2a$11$RCziEsk0ddhH9CK0oWeehO9o51JjrLpQp/xxsaSBq8AvQQbRZqkya', N'Đang làm việc', CAST(N'2026-04-26T18:56:07.977' AS DateTime))
 GO
 SET IDENTITY_INSERT [dbo].[NhanVien] OFF
 GO
