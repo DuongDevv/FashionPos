@@ -44,7 +44,24 @@ namespace WindowsFormsApp1.BUS
             if (string.IsNullOrWhiteSpace(matKhau))
                 throw new System.Exception("Vui lòng nhập mật khẩu!");
 
-            return dal.Login(tenDangNhap, matKhau);
+            DataRow nv = dal.Login(tenDangNhap);
+            if (nv == null) return null;
+
+            string hashedPassword = nv["MatKhau"].ToString();
+            if (string.IsNullOrEmpty(hashedPassword)) return null;
+
+            bool isValid = false;
+            try
+            {
+                isValid = BCrypt.Net.BCrypt.Verify(matKhau, hashedPassword);
+            }
+            catch
+            {
+                // Fallback hỗ trợ nếu CSDL cũ lưu mật khẩu plain text chưa băm
+                isValid = (matKhau == hashedPassword);
+            }
+
+            return isValid ? nv : null;
         }
 
         //Thêm nhân viên
@@ -69,8 +86,11 @@ namespace WindowsFormsApp1.BUS
                     throw new Exception("Số điện thoại phải từ 10-11 số!");
             }
 
+            // Băm mật khẩu bằng BCrypt trước khi lưu vào CSDL
+            string hashedPassword = BCrypt.Net.BCrypt.HashPassword(matKhau);
+
             return dal.Insert(hoTen, ngaySinh, gioiTinh, soDienThoai,
-                              email, hinhAnh, chucVu, tenDangNhap, matKhau);
+                              email, hinhAnh, chucVu, tenDangNhap, hashedPassword);
         }
 
         //Cập nhật nhân viên
@@ -100,12 +120,30 @@ namespace WindowsFormsApp1.BUS
             if (matKhauMoi != xacNhanMatKhau)
                 throw new System.Exception("Xác nhận mật khẩu không khớp!");
 
-            //Kiểm tra mật khẩu cũ đúng không
+            // Kiểm tra mật khẩu cũ bằng BCrypt
             DataRow nv = dal.GetByID(maNhanVien);
-            if (nv == null || nv["MatKhau"].ToString() != matKhauCu)
+            if (nv == null)
+                throw new System.Exception("Không tìm thấy nhân viên!");
+
+            string currentHash = nv["MatKhau"].ToString();
+            bool isOldPasswordValid = false;
+            try
+            {
+                isOldPasswordValid = BCrypt.Net.BCrypt.Verify(matKhauCu, currentHash);
+            }
+            catch
+            {
+                // Fallback nếu tài khoản cũ chưa băm
+                isOldPasswordValid = (currentHash == matKhauCu);
+            }
+
+            if (!isOldPasswordValid)
                 throw new System.Exception("Mật khẩu cũ không đúng!");
 
-            return dal.ChangePassword(maNhanVien, matKhauMoi);
+            // Băm mật khẩu mới bằng BCrypt trước khi lưu
+            string newHashedPassword = BCrypt.Net.BCrypt.HashPassword(matKhauMoi);
+
+            return dal.ChangePassword(maNhanVien, newHashedPassword);
         }
 
         //Xóa mềm
