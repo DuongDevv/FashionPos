@@ -47,7 +47,7 @@ namespace WindowsFormsApp1.Views.Auth
             cboStaffSex.Items.Clear();
             cboStaffSex.Items.AddRange(new object[]
             {
-                "Nam", "Nữ", "Khác"
+                "Không xác định", "Nam", "Nữ"
             });
             cboStaffSex.SelectedIndex = 0;
         }
